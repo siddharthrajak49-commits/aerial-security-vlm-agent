@@ -1,0 +1,62 @@
+[
+  {
+    "scenario_id": "person-bicycle-car-detection",
+    "summary": "Across 53.9s (84/108 keyframes analyzed, 22% static skipped), the agent tracked 6 persons, 2 cars, 2 bicycles and 1 truck and flagged 6 possible re-entries and raised 9 high/critical alert(s) out of 10 total.",
+    "meta": {
+      "drone_id": "DOCK-01-NORTH",
+      "detector_model": "fasterrcnn_v2",
+      "clip_model": "openai/clip-vit-base-patch32",
+      "caption_model": "Salesforce/blip-image-captioning-base",
+      "device": "mps",
+      "sample_fps": 2.0,
+      "conf_threshold": 0.45,
+      "use_motion_gate": true,
+      "wall_elapsed_sec": 310.26,
+      "avg_detector_ms": 3403.9,
+      "avg_clip_ms": 47.2,
+      "avg_blip_ms": 220.7,
+      "skip_rate_pct": 22.2,
+      "simulated_clock_start_iso": "2026-12-26T00:01:00+05:30",
+      "inject_fault": null
+    },
+    "sampled": 108,
+    "analyzed": 84,
+    "skipped": 24,
+    "tracks": 11,
+    "alerts": 10
+  },
+  {
+    "scenario_id": "car-detection",
+    "summary": "Across 30.2s (46/63 keyframes analyzed, 27% static skipped), the agent tracked 4 cars, 2 buss and 1 truck and flagged 3 possible re-entries and raised 1 high/critical alert(s) out of 5 total.",
+    "meta": {
+      "drone_id": "DOCK-02-SOUTH",
+      "detector_model": "fasterrcnn_v2",
+      "clip_model": "openai/clip-vit-base-patch32",
+      "caption_model": "Salesforce/blip-image-captioning-base",
+      "device": "mps",
+      "sample_fps": 2.0,
+      "conf_threshold": 0.45,
+      "use_motion_gate": true,
+      "wall_elapsed_sec": 173.24,
+      "avg_detector_ms": 3513.4,
+      "avg_clip_ms": 39.8,
+      "avg_blip_ms": 202.1,
+      "skip_rate_pct": 27.0,
+      "simulated_clock_start_iso": "2026-12-26T12:00:00+05:30",
+      "inject_fault": {
+        "battery_drop_at_sec": 16.0,
+        "battery_drop_rate_per_sec": 0.45,
+        "clock_skew_window_sec": [
+          20.0,
+          23.0
+        ],
+        "clock_skew_ms": 2200.0
+      }
+    },
+    "sampled": 63,
+    "analyzed": 46,
+    "skipped": 17,
+    "tracks": 7,
+    "alerts": 5
+  }
+]

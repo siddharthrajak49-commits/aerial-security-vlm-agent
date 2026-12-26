@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drone Security Analyst Agent</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230284c7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <h1>Drone Security Analyst Agent</h1>
+        <p class="brand-sub">Overhead Video + Dock Telemetry Fusion · SQLite &amp; CLIP Frame Index</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <select id="scenarioSelect" class="control-select" aria-label="Select scenario"></select>
+      <span id="modeBadge" class="badge badge-neutral">Loading…</span>
+      <span class="badge badge-info" title="Real Intel IoT DevKit CC BY 4.0 footage paired with explicitly simulated MAVLink-style dock telemetry">Real Video · Sim Telemetry</span>
+      <a id="reportLink" class="btn btn-secondary" href="/reports/Aerial_Security_VLM_Report.pdf" target="_blank" rel="noopener">Report PDF</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- One-sentence AI Summary Banner -->
+    <section class="summary-banner" id="summaryBanner">
+      <span class="summary-label">One-Sentence Summary</span>
+      <p id="summaryText">Loading indexed scenario summary…</p>
+    </section>
+
+    <!-- KPI Row -->
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <span class="kpi-label">Keyframes Analyzed</span>
+        <strong class="kpi-value" id="kpiFrames">—</strong>
+        <span class="kpi-sub" id="kpiFramesSub">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Unique Tracks (Deduped)</span>
+        <strong class="kpi-value" id="kpiTracks">—</strong>
+        <span class="kpi-sub" id="kpiTracksSub">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Alerts Raised</span>
+        <strong class="kpi-value" id="kpiAlerts">—</strong>
+        <span class="kpi-sub" id="kpiAlertsSub">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Avg Keyframe Pipeline</span>
+        <strong class="kpi-value" id="kpiLatency">—</strong>
+        <span class="kpi-sub" id="kpiLatencySub">—</span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="overview">Monitor &amp; Alerts</button>
+      <button class="tab" data-tab="index">Frame Index</button>
+      <button class="tab" data-tab="tracks">Tracks &amp; Memory</button>
+      <button class="tab" data-tab="qa">Follow-up Q&amp;A</button>
+      <button class="tab" data-tab="experiments">Experiments &amp; Scale</button>
+      <button class="tab" data-tab="rules">Rules, Tests &amp; Inject</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="scTitle">Patrol Feed</h2>
+              <p class="muted small" id="scDesc"></p>
+            </div>
+            <div class="view-toggle">
+              <button class="mini-btn active" id="btnViewAnnotated">Annotated Frame</button>
+              <button class="mini-btn" id="btnViewVideo">Source Video</button>
+            </div>
+          </div>
+
+          <div class="media-stage">
+            <img id="stageImg" alt="Annotated patrol frame" />
+            <video id="stageVideo" controls playsinline style="display:none"></video>
+          </div>
+
+          <div class="scrubber-row">
+            <label for="frameScrubber" class="small muted">Frame Timeline</label>
+            <input type="range" id="frameScrubber" min="0" max="0" value="0" />
+            <span id="scrubberTime" class="mono small">0.0s</span>
+          </div>
+
+          <div class="telemetry-strip" id="telemetryStrip"></div>
+          <div class="caption-box">
+            <span class="small muted">BLIP Frame Caption:</span>
+            <span id="stageCaption" class="caption-text">—</span>
+          </div>
+          <div id="stageTags" class="tag-row"></div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-head">
+              <h2>Security &amp; Safety Alerts</h2>
+              <span id="alertCountChip" class="badge badge-neutral">0</span>
+            </div>
+            <div id="alertsList" class="alerts-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Deduplicated Activity Log</h2>
+              <span class="small muted">One entry per tracked visit</span>
+            </div>
+            <div id="eventsList" class="events-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FRAME INDEX -->
+    <section class="tab-panel" id="tab-index">
+      <div class="card">
+        <div class="card-head">
+          <h2>Frame-by-Frame Searchable Index</h2>
+          <span id="indexResultCount" class="small muted">0 frames</span>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="filterQuery" placeholder="Search caption, tag, object, color… (e.g. white car)" />
+          <select id="filterObject">
+            <option value="">All objects &amp; colors</option>
+          </select>
+          <select id="filterZone">
+            <option value="">All zones</option>
+          </select>
+          <input type="number" id="filterStart" placeholder="From (s)" step="1" min="0" class="num-input" />
+          <input type="number" id="filterEnd" placeholder="To (s)" step="1" min="0" class="num-input" />
+          <label class="check-pill" title="Uses stored CLIP ViT-B/32 embeddings when running Live API">
+            <input type="checkbox" id="filterSemantic" /> CLIP semantic
+          </label>
+          <button class="btn btn-primary" id="btnRunSearch">Filter</button>
+          <button class="btn btn-secondary" id="btnResetSearch">Reset</button>
+        </div>
+        <div id="frameGrid" class="frame-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRACKS -->
+    <section class="tab-panel" id="tab-tracks">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Cross-Frame Entity Tracks</h2>
+            <p class="muted small">IoU + centroid matching with CLIP crop appearance re-entry check. Dwell time and displacement prevent confusing brief walk-bys with loitering.</p>
+          </div>
+        </div>
+        <div id="tracksGrid" class="tracks-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FOLLOW-UP Q&A -->
+    <section class="tab-panel" id="tab-qa">
+      <div class="card qa-card">
+        <div class="card-head">
+          <div>
+            <h2>Grounded Follow-up Q&amp;A</h2>
+            <p class="muted small">Answers are computed strictly from indexed SQLite rows, tracks, alerts, and captions—never fabricated. Citations link directly to real frames.</p>
+          </div>
+        </div>
+        <div class="quick-prompts">
+          <button class="chip" data-q="What objects were in the video?">What objects were in the video?</button>
+          <button class="chip" data-q="Were there any alerts or safety warnings?">Were there any alerts?</button>
+          <button class="chip" data-q="Did any vehicle return twice?">Did any vehicle return twice?</button>
+          <button class="chip" data-q="Give me a summary of this patrol">Summarize this patrol</button>
+          <button class="chip" data-q="Show frames with a red car">Show red car frames</button>
+          <button class="chip" data-q="Show frames with a purple helicopter">Test unknown query</button>
+        </div>
+        <div id="qaMessages" class="qa-messages"></div>
+        <form id="qaForm" class="qa-input-row">
+          <input type="text" id="qaInput" placeholder="Ask about objects, alerts, re-entries, zones, or timestamps…" required />
+          <button type="submit" class="btn btn-primary">Ask Agent</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 5: EXPERIMENTS & SCALE -->
+    <section class="tab-panel" id="tab-experiments">
+      <div id="experimentsContainer" class="stack"></div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-head">
+          <div>
+            <h2>Fleet Scale Cost Estimator (24/7 Operations)</h2>
+            <p class="muted small">Skip rate comes from the real measured OpenCV motion gate run. Price per VLM image and daily triggers are editable illustrative assumptions.</p>
+          </div>
+        </div>
+        <div class="scale-controls">
+          <label for="dockSlider">Docked drones: <strong id="dockCountLabel">50</strong></label>
+          <input type="range" id="dockSlider" min="1" max="500" value="50" />
+          <label class="inline-input">VLM $/img
+            <input type="number" id="vlmPriceInput" value="0.0015" step="0.0001" min="0" />
+          </label>
+          <label class="inline-input">Triggers/dock/day
+            <input type="number" id="triggersInput" value="400" step="10" min="1" />
+          </label>
+        </div>
+        <div id="scaleEstimateOut" class="kpi-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: RULES, TESTS & INJECT -->
+    <section class="tab-panel" id="tab-rules">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Dynamic Emergency Event Injector</h2>
+              <p class="muted small">Runs through the exact same production rule engine. Injected alerts are clearly flagged <code>[Simulated Test]</code>.</p>
+            </div>
+          </div>
+          <form id="injectForm" class="form-stack">
+            <div class="form-row">
+              <label>Object
+                <select id="injObject">
+                  <option value="person">person</option>
+                  <option value="car">car</option>
+                  <option value="truck">truck</option>
+                </select>
+              </label>
+              <label>Attribute
+                <input type="text" id="injAttr" value="dark clothing" placeholder="e.g. blue, dark" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Zone
+                <select id="injZone"></select>
+              </label>
+              <label>Wall Time (HH:MM:SS)
+                <input type="text" id="injTime" value="00:01:30" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Dwell (s)
+                <input type="number" id="injDwell" value="12" min="1" step="1" />
+              </label>
+              <label>Displacement (px)
+                <input type="number" id="injDisp" value="18" min="0" step="1" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Drone Battery (%)
+                <input type="number" id="injBattery" value="21" min="0" max="100" step="1" />
+              </label>
+              <label>Altitude (m)
+                <input type="number" id="injAlt" value="18" min="0" max="120" step="1" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Inject &amp; Evaluate Rules</button>
+              <button type="button" class="btn btn-secondary" id="btnClearInjected">Clear Simulated Tests</button>
+            </div>
+          </form>
+          <div id="injectResult" class="muted small" style="margin-top:10px"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Live Rule Thresholds</h2>
+              <p class="muted small">Edit thresholds and re-evaluate all indexed tracks immediately (requires Live API).</p>
+            </div>
+          </div>
+          <form id="rulesForm" class="form-stack">
+            <div class="form-row">
+              <label>Loiter Min Dwell (s)
+                <input type="number" id="ruleLoiterDwell" step="0.5" min="1" />
+              </label>
+              <label>Loiter Max Disp (px)
+                <input type="number" id="ruleLoiterDisp" step="10" min="10" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Night Start Hour
+                <input type="number" id="ruleNightStart" min="0" max="23" />
+              </label>
+              <label>Night End Hour
+                <input type="number" id="ruleNightEnd" min="0" max="23" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Re-entry CLIP Sim
+                <input type="number" id="ruleReentrySim" step="0.01" min="0.5" max="0.99" />
+              </label>
+              <label>Low Battery Alert (%)
+                <input type="number" id="ruleMinBat" step="1" min="5" max="60" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Save &amp; Re-evaluate Alerts</button>
+            </div>
+            <div id="rulesStatus" class="muted small"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head">
+          <div>
+            <h2>Automated Test Suite Results (pytest)</h2>
+            <p class="muted small" id="testSummaryText">Loading latest real test output…</p>
+          </div>
+          <button class="btn btn-secondary" id="btnRunTests">Re-run pytest</button>
+        </div>
+        <div id="testResultsList" class="test-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Frame Detail Modal -->
+  <div id="frameModal" class="modal" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-head">
+        <h3 id="modalTitle">Frame Evidence</h3>
+        <button class="mini-btn" id="modalClose">Close</button>
+      </div>
+      <img id="modalImg" alt="Frame detail" />
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>Footage source: Intel IoT DevKit Sample Videos (CC BY 4.0) · Telemetry: Simulated MAVLink-style dock logs (explicitly labeled)</span>
+    <span>Inference: Faster R-CNN ResNet50-FPN v2 · SSDLite320 · CLIP ViT-B/32 · BLIP-base</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

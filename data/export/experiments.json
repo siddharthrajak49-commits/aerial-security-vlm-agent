@@ -1,0 +1,615 @@
+{
+  "detector_comparison": {
+    "ssdlite": {
+      "total_frames_tested": 67,
+      "total_detections": 3,
+      "class_counts": {
+        "person": 1,
+        "suitcase": 1,
+        "car": 1
+      },
+      "avg_confidence": 0.698,
+      "avg_ms_per_frame": 37.4,
+      "p95_ms_per_frame": 40.6,
+      "per_scenario": {
+        "person-bicycle-car-detection": {
+          "frames_tested": 35,
+          "frames_with_detections": 2,
+          "total_detections": 2,
+          "class_counts": {
+            "person": 1,
+            "suitcase": 1
+          },
+          "avg_ms": 37.5,
+          "p95_ms": 40.1
+        },
+        "car-detection": {
+          "frames_tested": 32,
+          "frames_with_detections": 1,
+          "total_detections": 1,
+          "class_counts": {
+            "car": 1
+          },
+          "avg_ms": 37.2,
+          "p95_ms": 40.2
+        }
+      },
+      "frame_hits_sample": {
+        "person-bicycle-car-detection": {
+          "24": [
+            "person"
+          ],
+          "192": [
+            "suitcase"
+          ]
+        },
+        "car-detection": {
+          "96": [
+            "car"
+          ]
+        }
+      }
+    },
+    "fasterrcnn_v2": {
+      "total_frames_tested": 67,
+      "total_detections": 36,
+      "class_counts": {
+        "person": 10,
+        "car": 16,
+        "truck": 3,
+        "bicycle": 5,
+        "bus": 2
+      },
+      "avg_confidence": 0.859,
+      "avg_ms_per_frame": 3276.8,
+      "p95_ms_per_frame": 3401.8,
+      "per_scenario": {
+        "person-bicycle-car-detection": {
+          "frames_tested": 35,
+          "frames_with_detections": 16,
+          "total_detections": 21,
+          "class_counts": {
+            "person": 10,
+            "car": 5,
+            "truck": 1,
+            "bicycle": 5
+          },
+          "avg_ms": 3282.8,
+          "p95_ms": 3401.9
+        },
+        "car-detection": {
+          "frames_tested": 32,
+          "frames_with_detections": 9,
+          "total_detections": 15,
+          "class_counts": {
+            "car": 11,
+            "bus": 2,
+            "truck": 2
+          },
+          "avg_ms": 3270.2,
+          "p95_ms": 3394.5
+        }
+      },
+      "frame_hits_sample": {
+        "person-bicycle-car-detection": {
+          "24": [
+            "person"
+          ],
+          "36": [
+            "person"
+          ],
+          "48": [
+            "person"
+          ],
+          "60": [
+            "person"
+          ],
+          "72": [
+            "person"
+          ],
+          "84": [
+            "person"
+          ],
+          "180": [
+            "car",
+            "truck"
+          ],
+          "192": [
+            "car"
+          ],
+          "204": [
+            "car"
+          ],
+          "216": [
+            "car"
+          ],
+          "228": [
+            "car"
+          ],
+          "300": [
+            "bicycle"
+          ],
+          "312": [
+            "bicycle",
+            "person"
+          ],
+          "324": [
+            "bicycle",
+            "person"
+          ],
+          "336": [
+            "bicycle",
+            "person"
+          ],
+          "348": [
+            "bicycle",
+            "person"
+          ]
+        },
+        "car-detection": {
+          "72": [
+            "car"
+          ],
+          "84": [
+            "car"
+          ],
+          "96": [
+            "car"
+          ],
+          "192": [
+            "car",
+            "bus",
+            "car",
+            "truck"
+          ],
+          "204": [
+            "car",
+            "car",
+            "truck"
+          ],
+          "216": [
+            "car"
+          ],
+          "228": [
+            "car",
+            "bus"
+          ],
+          "324": [
+            "car"
+          ],
+          "336": [
+            "car"
+          ]
+        }
+      }
+    },
+    "disagreements_sample": [
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 36,
+        "fasterrcnn_v2": [
+          "person"
+        ],
+        "ssdlite": []
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 48,
+        "fasterrcnn_v2": [
+          "person"
+        ],
+        "ssdlite": []
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 60,
+        "fasterrcnn_v2": [
+          "person"
+        ],
+        "ssdlite": []
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 72,
+        "fasterrcnn_v2": [
+          "person"
+        ],
+        "ssdlite": []
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 84,
+        "fasterrcnn_v2": [
+          "person"
+        ],
+        "ssdlite": []
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 180,
+        "fasterrcnn_v2": [
+          "car",
+          "truck"
+        ],
+        "ssdlite": []
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 192,
+        "fasterrcnn_v2": [
+          "car"
+        ],
+        "ssdlite": [
+          "suitcase"
+        ]
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 204,
+        "fasterrcnn_v2": [
+          "car"
+        ],
+        "ssdlite": []
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 216,
+        "fasterrcnn_v2": [
+          "car"
+        ],
+        "ssdlite": []
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "frame_idx": 228,
+        "fasterrcnn_v2": [
+          "car"
+        ],
+        "ssdlite": []
+      }
+    ]
+  },
+  "gating_and_dedup_ablation": {
+    "per_scenario": [
+      {
+        "scenario_id": "car-detection",
+        "title": "Midday Garage & Driveway Traffic",
+        "sampled_frames": 63,
+        "analyzed_frames": 46,
+        "skipped_frames": 17,
+        "skip_rate_pct": 27.0,
+        "avg_per_keyframe_ms": 3755.3,
+        "naive_compute_sec_est": 236.58,
+        "smart_compute_sec": 172.74,
+        "compute_saved_pct": 27.0,
+        "raw_frame_detections": 30,
+        "deduplicated_tracks": 7,
+        "log_noise_reduction_pct": 76.7,
+        "scale_projection_24h": {
+          "ref_vlm_cost_per_image_usd": 0.0015,
+          "raw_30fps_frames_day": 2592000,
+          "raw_30fps_cost_usd_day": 3888.0,
+          "sampled_2fps_frames_day": 172800,
+          "sampled_2fps_cost_usd_day": 259.2,
+          "gated_2fps_frames_day": 126171,
+          "gated_2fps_cost_usd_day": 189.26
+        }
+      },
+      {
+        "scenario_id": "person-bicycle-car-detection",
+        "title": "Midnight Gate & Apron Patrol",
+        "sampled_frames": 108,
+        "analyzed_frames": 84,
+        "skipped_frames": 24,
+        "skip_rate_pct": 22.2,
+        "avg_per_keyframe_ms": 3671.8,
+        "naive_compute_sec_est": 396.55,
+        "smart_compute_sec": 308.43,
+        "compute_saved_pct": 22.2,
+        "raw_frame_detections": 69,
+        "deduplicated_tracks": 11,
+        "log_noise_reduction_pct": 84.1,
+        "scale_projection_24h": {
+          "ref_vlm_cost_per_image_usd": 0.0015,
+          "raw_30fps_frames_day": 2592000,
+          "raw_30fps_cost_usd_day": 3888.0,
+          "sampled_2fps_frames_day": 172800,
+          "sampled_2fps_cost_usd_day": 259.2,
+          "gated_2fps_frames_day": 134400,
+          "gated_2fps_cost_usd_day": 201.6
+        }
+      }
+    ]
+  },
+  "clip_vs_blip": {
+    "analyzed_keyframes_count": 130,
+    "clip_avg_ms": 44.6,
+    "blip_avg_ms": 214.1,
+    "clip_speedup_factor": 4.8,
+    "qualitative_samples": [
+      {
+        "scenario_id": "car-detection",
+        "frame_idx": 66,
+        "wall_time_hms": "12:00:05",
+        "detected_objects": [
+          "car"
+        ],
+        "blip_caption": "a car is seen in the middle of a parking lot",
+        "clip_top_tags": [
+          {
+            "tag": "vehicle driving",
+            "score": 0.3337
+          },
+          {
+            "tag": "multiple vehicles",
+            "score": 0.3121
+          }
+        ],
+        "clip_ms": 39.9,
+        "blip_ms": 216.1
+      },
+      {
+        "scenario_id": "car-detection",
+        "frame_idx": 72,
+        "wall_time_hms": "12:00:05",
+        "detected_objects": [
+          "car"
+        ],
+        "blip_caption": "a car is seen in the middle of a parking lot",
+        "clip_top_tags": [
+          {
+            "tag": "vehicle driving",
+            "score": 0.3454
+          },
+          {
+            "tag": "multiple vehicles",
+            "score": 0.3249
+          }
+        ],
+        "clip_ms": 37.2,
+        "blip_ms": 218.4
+      },
+      {
+        "scenario_id": "car-detection",
+        "frame_idx": 78,
+        "wall_time_hms": "12:00:06",
+        "detected_objects": [
+          "car"
+        ],
+        "blip_caption": "a car is seen in a parking lot",
+        "clip_top_tags": [
+          {
+            "tag": "vehicle driving",
+            "score": 0.3404
+          },
+          {
+            "tag": "multiple vehicles",
+            "score": 0.3188
+          }
+        ],
+        "clip_ms": 36.8,
+        "blip_ms": 176.3
+      },
+      {
+        "scenario_id": "car-detection",
+        "frame_idx": 84,
+        "wall_time_hms": "12:00:06",
+        "detected_objects": [
+          "car"
+        ],
+        "blip_caption": "a car is seen in a parking lot",
+        "clip_top_tags": [
+          {
+            "tag": "vehicle driving",
+            "score": 0.3371
+          },
+          {
+            "tag": "multiple vehicles",
+            "score": 0.3108
+          }
+        ],
+        "clip_ms": 36.9,
+        "blip_ms": 185.8
+      },
+      {
+        "scenario_id": "car-detection",
+        "frame_idx": 90,
+        "wall_time_hms": "12:00:07",
+        "detected_objects": [
+          "car"
+        ],
+        "blip_caption": "a car is seen in a parking lot",
+        "clip_top_tags": [
+          {
+            "tag": "vehicle driving",
+            "score": 0.3383
+          },
+          {
+            "tag": "multiple vehicles",
+            "score": 0.3167
+          }
+        ],
+        "clip_ms": 37.3,
+        "blip_ms": 180.7
+      },
+      {
+        "scenario_id": "car-detection",
+        "frame_idx": 96,
+        "wall_time_hms": "12:00:07",
+        "detected_objects": [
+          "car"
+        ],
+        "blip_caption": "a police car is seen in this image",
+        "clip_top_tags": [
+          {
+            "tag": "vehicle driving",
+            "score": 0.3271
+          },
+          {
+            "tag": "multiple vehicles",
+            "score": 0.303
+          }
+        ],
+        "clip_ms": 35.1,
+        "blip_ms": 176.1
+      },
+      {
+        "scenario_id": "car-detection",
+        "frame_idx": 102,
+        "wall_time_hms": "12:00:08",
+        "detected_objects": [
+          "car"
+        ],
+        "blip_caption": "a car is seen in a parking lot",
+        "clip_top_tags": [
+          {
+            "tag": "vehicle driving",
+            "score": 0.3209
+          },
+          {
+            "tag": "multiple vehicles",
+            "score": 0.3036
+          }
+        ],
+        "clip_ms": 35.1,
+        "blip_ms": 177.4
+      },
+      {
+        "scenario_id": "car-detection",
+        "frame_idx": 186,
+        "wall_time_hms": "12:00:14",
+        "detected_objects": [
+          "car"
+        ],
+        "blip_caption": "a car is parked in a parking lot",
+        "clip_top_tags": [
+          {
+            "tag": "vehicle driving",
+            "score": 0.3137
+          },
+          {
+            "tag": "empty parking lot",
+            "score": 0.3123
+          }
+        ],
+        "clip_ms": 40.8,
+        "blip_ms": 202.8
+      }
+    ],
+    "semantic_search_probes": [
+      {
+        "query": "a white car in a parking lot",
+        "top_scenario": "person-bicycle-car-detection",
+        "top_frame_idx": 204,
+        "wall_time_hms": "00:01:17",
+        "similarity": 0.3437,
+        "blip_caption": "a white car parked in a parking lot",
+        "detected_objects": [
+          "white car"
+        ]
+      },
+      {
+        "query": "a red car viewed from above",
+        "top_scenario": "car-detection",
+        "top_frame_idx": 222,
+        "wall_time_hms": "12:00:17",
+        "similarity": 0.3423,
+        "blip_caption": "a red car is seen in a parking lot",
+        "detected_objects": [
+          "red car",
+          "white car"
+        ]
+      },
+      {
+        "query": "a person walking across asphalt",
+        "top_scenario": "person-bicycle-car-detection",
+        "top_frame_idx": 522,
+        "wall_time_hms": "00:01:43",
+        "similarity": 0.2892,
+        "blip_caption": "a man is seen walking across a parking lot",
+        "detected_objects": [
+          "light clothing person"
+        ]
+      },
+      {
+        "query": "an empty parking lot with white lines",
+        "top_scenario": "person-bicycle-car-detection",
+        "top_frame_idx": 0,
+        "wall_time_hms": "00:01:00",
+        "similarity": 0.3697,
+        "blip_caption": "a parking lot with a lot of parking space",
+        "detected_objects": []
+      }
+    ]
+  },
+  "motion_gate_sweep": {
+    "person-bicycle-car-detection": [
+      {
+        "diff_threshold": 1.15,
+        "changed_ratio_threshold": 0.008,
+        "sampled": 108,
+        "analyzed": 84,
+        "skipped": 24,
+        "skip_rate_pct": 22.2
+      },
+      {
+        "diff_threshold": 1.8,
+        "changed_ratio_threshold": 0.015,
+        "sampled": 108,
+        "analyzed": 65,
+        "skipped": 43,
+        "skip_rate_pct": 39.8
+      },
+      {
+        "diff_threshold": 2.5,
+        "changed_ratio_threshold": 0.025,
+        "sampled": 108,
+        "analyzed": 43,
+        "skipped": 65,
+        "skip_rate_pct": 60.2
+      },
+      {
+        "diff_threshold": 4.0,
+        "changed_ratio_threshold": 0.04,
+        "sampled": 108,
+        "analyzed": 27,
+        "skipped": 81,
+        "skip_rate_pct": 75.0
+      }
+    ],
+    "car-detection": [
+      {
+        "diff_threshold": 1.15,
+        "changed_ratio_threshold": 0.008,
+        "sampled": 63,
+        "analyzed": 46,
+        "skipped": 17,
+        "skip_rate_pct": 27.0
+      },
+      {
+        "diff_threshold": 1.8,
+        "changed_ratio_threshold": 0.015,
+        "sampled": 63,
+        "analyzed": 35,
+        "skipped": 28,
+        "skip_rate_pct": 44.4
+      },
+      {
+        "diff_threshold": 2.5,
+        "changed_ratio_threshold": 0.025,
+        "sampled": 63,
+        "analyzed": 35,
+        "skipped": 28,
+        "skip_rate_pct": 44.4
+      },
+      {
+        "diff_threshold": 4.0,
+        "changed_ratio_threshold": 0.04,
+        "sampled": 63,
+        "analyzed": 31,
+        "skipped": 32,
+        "skip_rate_pct": 50.8
+      }
+    ]
+  }
+}

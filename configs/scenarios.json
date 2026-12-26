@@ -1,0 +1,48 @@
+{
+  "dataset_source": {
+    "name": "Intel IoT DevKit Sample Videos",
+    "repository": "https://github.com/intel-iot-devkit/sample-videos",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "note": "Real overhead parking-lot video clips. Drone telemetry is explicitly simulated (MAVLink-style schema) and synchronized to video timestamps because public clips do not carry dock logs."
+  },
+  "scenarios": [
+    {
+      "id": "person-bicycle-car-detection",
+      "title": "Midnight Gate & Apron Patrol",
+      "description": "Dock camera overlooking the north parking apron and main gate lane during an after-hours watch window (simulated clock starts at 00:01:00). Exercises motion gating across empty stretches, person/vehicle detection, and night-window rule escalation.",
+      "video_path": "data/raw/person-bicycle-car-detection.mp4",
+      "video_source_url": "https://github.com/intel-iot-devkit/sample-videos/raw/master/person-bicycle-car-detection.mp4",
+      "drone_id": "DOCK-01-NORTH",
+      "simulated_clock_start_iso": "2026-12-26T00:01:00+05:30",
+      "base_lat": 18.520430,
+      "base_lon": 73.856744,
+      "base_altitude_m": 18.5,
+      "start_battery_pct": 88.0,
+      "gimbal_pitch_deg": -72.0,
+      "inject_fault": null,
+      "default_sample_fps": 2.0
+    },
+    {
+      "id": "car-detection",
+      "title": "Midday Garage & Driveway Traffic",
+      "description": "Overhead watch over the garage driveway and south entry gate at midday (simulated clock starts at 12:00:00). Exercises multi-vehicle tracking, color attribution, visual re-entry similarity checks, and a simulated late-clip battery dip.",
+      "video_path": "data/raw/car-detection.mp4",
+      "video_source_url": "https://github.com/intel-iot-devkit/sample-videos/raw/master/car-detection.mp4",
+      "drone_id": "DOCK-02-SOUTH",
+      "simulated_clock_start_iso": "2026-12-26T12:00:00+05:30",
+      "base_lat": 18.519910,
+      "base_lon": 73.857210,
+      "base_altitude_m": 16.0,
+      "start_battery_pct": 29.0,
+      "gimbal_pitch_deg": -82.0,
+      "inject_fault": {
+        "battery_drop_at_sec": 16.0,
+        "battery_drop_rate_per_sec": 0.45,
+        "clock_skew_window_sec": [20.0, 23.0],
+        "clock_skew_ms": 2200.0
+      },
+      "default_sample_fps": 2.0
+    }
+  ]
+}
+

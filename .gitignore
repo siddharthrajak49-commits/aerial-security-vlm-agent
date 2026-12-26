@@ -1,0 +1,21 @@
+# Large local media & generated artifacts (reproducible via src/pipeline.py)
+data/raw/
+data/frames/
+data/annotated/
+data/previews/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+reports/*.mp4
+
+# Python / OS / env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+*.log

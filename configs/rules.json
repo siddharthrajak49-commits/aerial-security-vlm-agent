@@ -1,0 +1,133 @@
+{
+  "night_window": {
+    "start_hour": 22,
+    "end_hour": 6
+  },
+  "loitering": {
+    "min_dwell_seconds": 4.0,
+    "max_displacement_px": 140.0,
+    "day_severity": "MEDIUM",
+    "night_severity": "CRITICAL"
+  },
+  "restricted_zone_entry": {
+    "restricted_zones_at_night": [
+      "main_gate",
+      "north_apron"
+    ],
+    "severity_day": "LOW",
+    "severity_night": "HIGH"
+  },
+  "vehicle_reentry": {
+    "min_entries": 2,
+    "similarity_threshold": 0.84,
+    "max_gap_seconds": 600.0,
+    "severity": "MEDIUM"
+  },
+  "vehicle_log": {
+    "min_confidence": 0.45,
+    "severity": "INFO"
+  },
+  "telemetry_safety": {
+    "min_battery_pct": 25.0,
+    "min_altitude_m": 10.0,
+    "max_altitude_m": 35.0,
+    "max_clock_skew_ms": 1500.0,
+    "severity_battery": "HIGH",
+    "severity_altitude": "HIGH",
+    "severity_skew": "MEDIUM"
+  },
+  "zones": {
+    "person-bicycle-car-detection": [
+      {
+        "id": "main_gate",
+        "label": "Main Gate Lane",
+        "polygon_norm": [
+          [
+            0.0,
+            0.55
+          ],
+          [
+            1.0,
+            0.55
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "id": "north_apron",
+        "label": "North Parking Apron",
+        "polygon_norm": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.55
+          ],
+          [
+            0.0,
+            0.55
+          ]
+        ]
+      }
+    ],
+    "car-detection": [
+      {
+        "id": "garage_driveway",
+        "label": "Garage Driveway",
+        "polygon_norm": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.55
+          ],
+          [
+            0.0,
+            0.55
+          ]
+        ]
+      },
+      {
+        "id": "south_gate",
+        "label": "South Entry Gate",
+        "polygon_norm": [
+          [
+            0.0,
+            0.55
+          ],
+          [
+            1.0,
+            0.55
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ]
+  }
+}

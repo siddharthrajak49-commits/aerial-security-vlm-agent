@@ -1,0 +1,47 @@
+{
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "duration_sec": 0.78,
+  "returncode": 0,
+  "tests": [
+    {
+      "name": "tests/test_security_agent.py::test_truck_logged_once_not_per_frame",
+      "status": "PASSED"
+    },
+    {
+      "name": "tests/test_security_agent.py::test_loitering_raised_critical_at_midnight",
+      "status": "PASSED"
+    },
+    {
+      "name": "tests/test_security_agent.py::test_walk_by_at_midnight_not_mislabeled_as_loitering",
+      "status": "PASSED"
+    },
+    {
+      "name": "tests/test_security_agent.py::test_reentry_matches_same_appearance_and_rejects_different_color",
+      "status": "PASSED"
+    },
+    {
+      "name": "tests/test_security_agent.py::test_telemetry_safety_alerts_battery_altitude_and_skew",
+      "status": "PASSED"
+    },
+    {
+      "name": "tests/test_security_agent.py::test_zone_and_night_window_helpers",
+      "status": "PASSED"
+    },
+    {
+      "name": "tests/test_security_agent.py::test_motion_gate_skips_static_and_triggers_heartbeat",
+      "status": "PASSED"
+    },
+    {
+      "name": "tests/test_security_agent.py::test_dynamic_emergency_injection_flag",
+      "status": "PASSED"
+    },
+    {
+      "name": "tests/test_security_agent.py::test_real_sqlite_index_and_grounded_qa",
+      "status": "PASSED"
+    }
+  ],
+  "raw_output": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- python3\ncachedir: .pytest_cache\nrootdir: .\nplugins: anyio-4.12.1, langsmith-0.14.0, typeguard-4.6.0\ncollecting ... collected 9 items\n\ntests/test_security_agent.py::test_truck_logged_once_not_per_frame PASSED [ 11%]\ntests/test_security_agent.py::test_loitering_raised_critical_at_midnight PASSED [ 22%]\ntests/test_security_agent.py::test_walk_by_at_midnight_not_mislabeled_as_loitering PASSED [ 33%]\ntests/test_security_agent.py::test_reentry_matches_same_appearance_and_rejects_different_color PASSED [ 44%]\ntests/test_security_agent.py::test_telemetry_safety_alerts_battery_altitude_and_skew PASSED [ 55%]\ntests/test_security_agent.py::test_zone_and_night_window_helpers PASSED  [ 66%]\ntests/test_security_agent.py::test_motion_gate_skips_static_and_triggers_heartbeat PASSED [ 77%]\ntests/test_security_agent.py::test_dynamic_emergency_injection_flag PASSED [ 88%]\ntests/test_security_agent.py::test_real_sqlite_index_and_grounded_qa PASSED [100%]\n\n============================== 9 passed in 0.21s ===============================\n"
+}
